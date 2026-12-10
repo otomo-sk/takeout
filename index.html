@@ -121,7 +121,7 @@ li.c.off{opacity:.62}
 <script>
 {
 const S={lat:35.695956,lng:139.695519};
-const CAT={b:["弁当・おにぎり","#d6402b"],p:["パン・サンド","#b07d2b"],w:["定食・和食","#2f5aa8"],c:["中華","#8a3fb0"],t:["タイ料理","#0f8b8d"],k:["カレー","#e8741a"],f:["キッチンカー","#4f8a1f"],s:["スーパー","#5b6b7a"],h:["ファストフード","#c2185b"],g:["サラダ","#7cb342"],v:["コンビニ","#8d6e63"],i:["イタリアン","#9e9d24"],a:["カフェ","#5d4037"],z:["その他","#757575"]};
+const CAT={b:["弁当・おにぎり","#d6402b"],p:["パン・サンド","#b07d2b"],w:["定食・和食","#2f5aa8"],c:["中華","#8a3fb0"],t:["タイ料理","#0f8b8d"],k:["カレー","#e8741a"],f:["キッチンカー","#4f8a1f"],s:["スーパー","#5b6b7a"],h:["ファストフード","#c2185b"],g:["サラダ","#7cb342"],v:["コンビニ","#8d6e63"],n:["麺類","#9e9d24"],a:["カフェ","#5d4037"],z:["その他","#757575"]};
 const DAYS=["日","月","火","水","木","金","土"];
 const FORM_ORDER=[1,2,3,4,5,6,0];
 const R=Math.PI/180;
@@ -183,7 +183,7 @@ const view=()=>{
   return v;
 };
 const render=()=>{
-  document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",st.cats.includes(b.dataset.k)));
+  document.querySelectorAll(".chip").forEach(b=>{b.setAttribute("aria-pressed",st.cats.includes(b.dataset.k));b.hidden=ready&&!shops.some(d=>d.c===b.dataset.k);});
   $("open").setAttribute("aria-pressed",st.open);$("sort").value=st.sort;
   $("all").textContent=st.cats.length===Object.keys(CAT).length?"ぜんぶ外す":"ぜんぶ選ぶ";
   
